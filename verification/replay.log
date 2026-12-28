@@ -1,0 +1,136 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean executable SHA-256 db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+src/Tube.lean: OK
+src/Spatial.lean: OK
+src/Temporal.lean: OK
+src/Caps.lean: OK
+src/Tube.lean: OK
+src/Spatial.lean: OK
+src/Temporal.lean: OK
+src/Caps.lean: OK
+CHECK Tube.lean: --trust=0 -DwarningAsError=true -j2
+'Tube.at44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tube.flip44' depends on axioms: [propext, Quot.sound]
+PASS Tube.lean exit=0
+CHECK Spatial.lean: --trust=0 -DwarningAsError=true -j2
+Spatial.flip (p : Spatial.Site 44) (a : Spatial.Axis) : Spatial.parity (Spatial.step p a) ≠ Spatial.parity p
+'Spatial.flip' depends on axioms: [propext, Quot.sound]
+Spatial.ordered (b : Spatial.Bond 44) :
+  Spatial.parity (Spatial.ends b).fst = 0 ∧ Spatial.parity (Spatial.ends b).snd = 1
+'Spatial.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.codeInj {p q : Spatial.Site 44} (h : Spatial.code p = Spatial.code q) : p = q
+'Spatial.codeInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.noReverse {n : Nat} (hn : 2 < n) (p : Spatial.Site n) (a b : Spatial.Axis) :
+  Spatial.step (Spatial.step p a) b ≠ p
+'Spatial.noReverse' depends on axioms: [propext, Quot.sound]
+Spatial.unordered {n : Nat} (hn : 2 < n) (b c : Spatial.Bond n)
+  (h : b.fst = c.fst ∧ Spatial.tip b = Spatial.tip c ∨ b.fst = Spatial.tip c ∧ Spatial.tip b = c.fst) : b = c
+'Spatial.unordered' depends on axioms: [propext, Quot.sound]
+Spatial.endsInj {n : Nat} (hn : 2 < n) {b c : Spatial.Bond n} (h : Spatial.ends b = Spatial.ends c) : b = c
+'Spatial.endsInj' depends on axioms: [propext, Quot.sound]
+Spatial.edgeInj {b c : Spatial.Bond 44} (h : Spatial.edge b = Spatial.edge c) : b = c
+'Spatial.edgeInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.neighbor {b c : Spatial.Bond 44} (ne : c ≠ b) :
+  (Spatial.Incident (Spatial.ends b).fst c →
+      (Spatial.edge c).fst = (Spatial.edge b).fst ∧ (Spatial.edge c).snd ≠ (Spatial.edge b).snd) ∧
+    (Spatial.Incident (Spatial.ends b).snd c →
+      (Spatial.edge c).snd = (Spatial.edge b).snd ∧ (Spatial.edge c).fst ≠ (Spatial.edge b).fst)
+'Spatial.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.project {B : List (Spatial.Bond 44)} (h : Spatial.NoPrivate B) : Tube.Covered (List.map Spatial.edge B)
+'Spatial.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.slabBound {B : List (Spatial.Bond 44)} (h : Spatial.NoPrivate B) (ne : B ≠ []) : 4 ≤ B.length
+'Spatial.slabBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.sideTwo : ∃ b c, b ≠ c ∧ Spatial.ends b = Spatial.ends c
+'Spatial.sideTwo' depends on axioms: [propext, Quot.sound]
+PASS Spatial.lean exit=0
+CHECK Temporal.lean: --trust=0 -DwarningAsError=true -j2
+Temporal.oriented (f : Temporal.Face) : Temporal.Closed (Temporal.boundary f)
+'Temporal.oriented' depends on axioms: [propext, Quot.sound]
+Temporal.wallDistinct (s : Temporal.Time) (b : Temporal.Bar) : (Temporal.keys (Temporal.Face.wall s b)).Nodup
+'Temporal.wallDistinct' depends on axioms: [propext, Quot.sound]
+Temporal.wallIff (t s : Temporal.Time) (p : Temporal.Point) (b : Temporal.Bar) :
+  Temporal.touches t p (Temporal.Face.wall s b) ↔ t = s ∧ Spatial.Incident p b
+'Temporal.wallIff' depends on axioms: [propext, Quot.sound]
+Temporal.flatNever (t s : Temporal.Time) (p q : Temporal.Point) (a : Temporal.Plane) :
+  ¬Temporal.touches t p (Temporal.Face.flat s q a)
+'Temporal.flatNever' depends on axioms: [propext, Quot.sound]
+Temporal.reconstruct (t : Temporal.Time) (p : Temporal.Point) (f : Temporal.Face) :
+  Temporal.touches t p f ↔ ∃ b, f = Temporal.Face.wall t b ∧ Spatial.Incident p b
+'Temporal.reconstruct' depends on axioms: [propext, Quot.sound]
+Temporal.twoKeys (s : Temporal.Time) (b : Temporal.Bar) (f : Temporal.Face) :
+  Temporal.touches s b.fst f ∧ Temporal.touches s (Spatial.tip b) f ↔ f = Temporal.Face.wall s b
+'Temporal.twoKeys' depends on axioms: [propext, Quot.sound]
+Temporal.slabIff (S : List Temporal.Face) (t : Temporal.Time) (b : Temporal.Bar) :
+  b ∈ Temporal.slab S t ↔ Temporal.Face.wall t b ∈ S
+'Temporal.slabIff' depends on axioms: [propext, Quot.sound]
+Temporal.wallInjective {s t : Temporal.Time} {b c : Temporal.Bar} (h : (s, Spatial.edge b) = (t, Spatial.edge c)) :
+  Temporal.Face.wall s b = Temporal.Face.wall t c
+'Temporal.wallInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Temporal.support {S : List Temporal.Face} (nd : S.Nodup) (t : Temporal.Time) :
+  (List.map Spatial.edge (Temporal.slab S t)).Nodup
+'Temporal.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Temporal.localIff (S : List Temporal.Face) :
+  Temporal.Global S ↔ ∀ (t : Temporal.Time), Spatial.NoPrivate (Temporal.slab S t)
+'Temporal.localIff' depends on axioms: [propext, Quot.sound]
+Temporal.covered {S : List Temporal.Face} (h : Temporal.Global S) (t : Temporal.Time) :
+  Tube.Covered (List.map Spatial.edge (Temporal.slab S t))
+'Temporal.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Temporal.seam (b : Temporal.Bar) :
+  (Temporal.Key.space 0 b, true) ∈ Temporal.boundary (Temporal.Face.wall 43 b) ∧
+    Temporal.touches 43 (Spatial.tip b) (Temporal.Face.wall 43 b) ∧
+      ¬Temporal.touches 0 (Spatial.tip b) (Temporal.Face.wall 43 b)
+'Temporal.seam' depends on axioms: [propext, Quot.sound]
+Temporal.duplicate (t : Temporal.Time) (b : Temporal.Bar) :
+  ¬Temporal.Global [Temporal.Face.wall t b, Temporal.Face.wall t b]
+'Temporal.duplicate' depends on axioms: [propext, Quot.sound]
+Temporal.crossSlab (s t : Temporal.Time) (ne : s ≠ t) (b c : Temporal.Bar) :
+  ¬Temporal.Global [Temporal.Face.wall s b, Temporal.Face.wall t c]
+'Temporal.crossSlab' depends on axioms: [propext, Quot.sound]
+PASS Temporal.lean exit=0
+CHECK Caps.lean: --trust=0 -DwarningAsError=true -j2
+Cap44.flatIff (t s : Temporal.Time) (b : Temporal.Bar) (p : Temporal.Point) (a : Temporal.Plane) :
+  Temporal.Key.space t b ∈ Temporal.keys (Temporal.Face.flat s p a) ↔ t = s ∧ b ∈ Cap44.rim p a
+'Cap44.flatIff' depends on axioms: [propext, Quot.sound]
+Cap44.wallIff (t s : Temporal.Time) (b c : Temporal.Bar) :
+  Temporal.Key.space t b ∈ Temporal.keys (Temporal.Face.wall s c) ↔ (t = Spatial.inc s ∨ t = s) ∧ b = c
+'Cap44.wallIff' depends on axioms: [propext, Quot.sound]
+Cap44.distinct (p : Temporal.Point) (a : Temporal.Plane) : (Cap44.outline p a).Nodup
+'Cap44.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.size (p : Temporal.Point) (a : Temporal.Plane) : (Cap44.outline p a).length = 4
+'Cap44.size' depends on axioms: [propext, Quot.sound]
+Cap44.edgeIff (S : List Temporal.Face) (s : Temporal.Time) (b : Temporal.Bar) :
+  Spatial.edge b ∈ Cap44.edges S ↑s ↔ Temporal.Face.wall s b ∈ S
+'Cap44.edgeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.secondIff (S : List Temporal.Face) (t : Temporal.Time) (p : Temporal.Point) (a : Temporal.Plane)
+  (b : Temporal.Bar) :
+  Cap44.Second S t p a b ↔
+    (∃ q d, Temporal.Face.flat t q d ∈ S ∧ Temporal.Face.flat t q d ≠ Temporal.Face.flat t p a ∧ b ∈ Cap44.rim q d) ∨
+      (∃ s, t = Spatial.inc s ∧ Temporal.Face.wall s b ∈ S) ∨ Temporal.Face.wall t b ∈ S
+'Cap44.secondIff' depends on axioms: [propext, Quot.sound]
+Cap44.incInj {s u : Temporal.Time} (e : Spatial.inc s = Spatial.inc u) : s = u
+'Cap44.incInj' depends on axioms: [propext, Quot.sound]
+Cap44.alternatives {S : List Temporal.Face} {p : Temporal.Point} {a : Temporal.Plane} {b : Temporal.Bar}
+  {t u : Temporal.Time} (prev : Spatial.inc u = t) (h : Cap44.Second S t p a b) :
+  Cap44.extra S p a > 0 ∨ Spatial.edge b ∈ Cap44.edges S ↑u ∨ Spatial.edge b ∈ Cap44.edges S ↑t
+'Cap44.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.caps {S : List Temporal.Face} {p : Temporal.Point} {a : Temporal.Plane} (h : Cap44.Full S)
+  (lo : Temporal.Face.flat 0 p a ∈ S) (hi : Temporal.Face.flat 2 p a ∈ S) :
+  Tube.Caps 44 (Cap44.extra S p a) (Cap44.outline p a) (Cap44.edges S)
+'Cap44.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.temporal {S : List Temporal.Face} (h : Cap44.Full S) (s : Nat) (hs : s < 44) : Tube.Covered (Cap44.edges S s)
+'Cap44.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.projected {S : List Temporal.Face} {p : Temporal.Point} {a : Temporal.Plane} (h : Cap44.Full S)
+  (lo : Temporal.Face.flat 0 p a ∈ S) (hi : Temporal.Face.flat 2 p a ∈ S) (con : Tube.Connects 44 (Cap44.edges S)) :
+  10 ≤ 2 + Cap44.extra S p a + Tube.mass (Cap44.edges S) 44 ∧
+    (2 + Cap44.extra S p a + Tube.mass (Cap44.edges S) 44 = 10 →
+      Tube.TubeOnly 44 (Cap44.extra S p a) (Cap44.outline p a) (Cap44.edges S))
+'Cap44.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cap44.sampleFull : Cap44.Full Cap44.sample
+'Cap44.sampleFull' depends on axioms: [propext, Quot.sound]
+Cap44.sampleCaps : Tube.Caps 44 0 (Cap44.outline Cap44.corner Temporal.Plane.xy) (Cap44.edges Cap44.sample)
+'Cap44.sampleCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Caps.lean exit=0
+AXIOM AUDIT PASS: 40/40 expected reports; no nonstandard axioms reported.
+  17 endpoints: Classical.choice, Quot.sound, propext
+  23 endpoints: Quot.sound, propext
+REPLAY PASS: 4/4 modules, trust-zero, warnings-as-errors. Standalone claims only.
