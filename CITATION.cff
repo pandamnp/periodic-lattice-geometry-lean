@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research software, cite its exact released version. Nathaniel Mapaye is the human research maintainer; AI-assisted exploration, generation and verification are disclosed in the README."
+title: "Lean-checked periodic lattice geometry: slab incidence, cap coverage, and a projected ten-face forcing bound"
+type: software
+authors:
+  - family-names: Mapaye
+    given-names: Nathaniel
+abstract: "Standalone Lean 4 formal combinatorics for a side-44 periodic lattice with explicit geometric hypotheses and a projected support count. No new physical coefficient or Yang-Mills mass-gap claim."
+keywords:
+  - Lean 4
+  - formal verification
+  - periodic lattice
+  - lattice gauge theory
+  - finite combinatorics
+version: 0.1.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/pandamnp/periodic-lattice-geometry-lean"

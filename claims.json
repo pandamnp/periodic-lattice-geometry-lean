@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "release_status": "v0.1.0_reviewed_standalone_release",
+  "scope": "Standalone finite geometric list model on a periodic side-44 lattice; no physics or priority claim.",
+  "toolchain": {
+    "lean_version": "4.36.0",
+    "release_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "platform": "x86_64-unknown-linux-gnu",
+    "executable_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "archive_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "trust": 0,
+    "warnings_as_errors": true,
+    "imports": {
+      "Tube": "Std",
+      "Spatial": "Tube",
+      "Temporal": "Spatial",
+      "Caps": "Temporal"
+    }
+  },
+  "claims": [
+    {
+      "id": "G1",
+      "endpoint": "Tube.at44",
+      "source": "src/Tube.lean",
+      "sha256": "296bb8ea0b58677b72e02d988f034f11e28a11d03e957aeae51d191e2b687d64",
+      "status": "prior_independent_standalone_pass",
+      "hypotheses": "C.Nodup; C.length = 4; Covered (E s) for s < 44; Caps 44 extra C E; Connects 44 E",
+      "conclusion": "10 <= 2 + extra + mass E 44; equality implies TubeOnly 44 extra C E",
+      "limitation": "Projected list model; one-way equality; unrelated support mapping and actual shared-link connectivity not established."
+    },
+    {
+      "id": "G2",
+      "endpoint": "Spatial.slabBound",
+      "source": "src/Spatial.lean",
+      "sha256": "a00defbd2f3e3af9c65ca85e09409416ca44bcbc08d25a3a516bfc1810952cdb",
+      "status": "prior_independent_standalone_pass",
+      "hypotheses": "B : List (Bond 44); NoPrivate B; B is nonempty",
+      "conclusion": "4 <= B.length",
+      "limitation": "Geometric incidence predicate; not Wilson support or integral classification."
+    },
+    {
+      "id": "G3",
+      "endpoint": "Temporal.localIff",
+      "source": "src/Temporal.lean",
+      "sha256": "268f2fa5f45bcf93093eb97978cb3e72228e8bec149bef930f6d1b82fa69fab4",
+      "status": "prior_independent_standalone_pass",
+      "hypotheses": "S : List Face in standalone canonical encoding",
+      "conclusion": "Global S iff every temporal slab has NoPrivate",
+      "limitation": "No cross-slab mixing or duplicate witnesses; original support correspondence not established."
+    },
+    {
+      "id": "G4",
+      "endpoint": "Cap44.projected",
+      "source": "src/Caps.lean",
+      "sha256": "09371a5423523a644be23f79706f6e9cb668d8c55c500e43ae622ba34f81eb58",
+      "status": "prior_independent_standalone_pass",
+      "hypotheses": "Full S; aligned flat caps at times 0 and 2; Tube.Connects 44 (edges S)",
+      "conclusion": "Projected bound 10 <= 2 + extra S p a + Tube.mass (edges S) 44; equality implies Tube.TubeOnly",
+      "limitation": "Necessary cap relaxation; distinct-connectivity, exact support count and original mapping not established."
+    }
+  ],
+  "excluded": [
+    "Original support classification and transfer pairing",
+    "Actual Wilson covariance coefficient",
+    "Finite Taylor estimate",
+    "Any fixed-spacing or continuum mass gap",
+    "Physics novelty or priority"
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "research_maintainer": "Nathaniel Mapaye",
+  "ai_assistance": "AI-assisted exploration, source generation and model-assisted independent checks; not human expert peer review."
+}
